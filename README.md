@@ -24,7 +24,16 @@ A structured collection of Google Colab notebooks, Python applications, and live
 	GenAI Capstone Project	End-to-end custom GenAI assistant integrating LLM APIs, Prompt Engineering, RAG, Tools, and Agents with architecture diagram, demo video, & live deployment.	Capstone Repo • Live Website • Demo Video
 
 **Repository Structure**
-
+```text
+genai-engineering-portfolio/
+├── README.md                               # Project overview, curriculum & findings
+├── module1.ipynb                           # Module 1: Generative AI Foundations
+├── module2.ipynb                           # Module 2: Prompt Engineering & AI Productivity
+├── module3.ipynb                           # Module 3: LLM APIs & Application Development
+├── module4.ipynb                           # Module 4: RAG, Embeddings & Vector Databases
+├── module5.ipynb                           # Module 5: AI Agents, Tools & Automation
+└── module6_capstone.ipynb                  # Module 6: GenAI Capstone Project
+```
 **System Architecture Reference**
 
 (End-to-end request lifecycle: UI Layer → Input Guardrails → Orchestration & Memory → Vector DB / RAG Retrieval → Foundation Model Inference → Output Guardrails & LLMOps)
@@ -77,4 +86,5 @@ GROQ_API_KEY="your_groq_cloud_key"
 **Author**
 
 Abhinaya A
+
 [LinkedIn](https://www.linkedin.com/in/abhinaya-a-4353b4350/) • [GitHub](https://github.com/Abee07)
