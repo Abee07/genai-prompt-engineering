@@ -27,14 +27,19 @@ A structured collection of Google Colab notebooks, Python applications, and live
 (End-to-end request lifecycle: UI Layer → Input Guardrails → Orchestration & Memory → Vector DB / RAG Retrieval → Foundation Model Inference → Output Guardrails & LLMOps)
 
 **Completed Module Highlights**
+
 **Module 1: Generative AI Foundations**
 • Tokenization Economics: Benchmarked English, Tamil, and Python syntax using tiktoken, demonstrating higher token-per-character ratios for non-English scripts and code.
+
 • Hallucination & Safety Testing: Mitigated false-premise fabrications using strict system instructions and temperature=0.0.
+
 • Model Trade-offs: Evaluated latency vs. reasoning depth across lightweight (20B / Flash) and flagship (120B / Pro) models, inspecting internal reasoning traces.
 
 **Module 2: Prompt Engineering & AI Productivity**
 • Structured Outputs: Enforced 100% parseable JSON responses (response_format={"type": "json_object"}) for meeting action-item extraction, multi-label ticket classification, and synthetic data generation.
+
 • Automated Prompt Evaluation: Built parameterized prompt templates tested against golden datasets (including prompt-injection and out-of-domain edge cases) tracking accuracy and latency.
+
 • AI Productivity Toolkit (ai_toolkit.py): Encapsulated four reusable workflows into a Python class: executive note summarization, workplace email drafting, XYZ-formula resume bullet optimization, and code/research assistance.
 
 **Quickstart & Setup**
@@ -52,8 +57,11 @@ GROQ_API_KEY="your_groq_cloud_key"
 
 **Tech Stack**
 • Languages & Environments: Python 3, Google Colab, Jupyter Notebook
+
 • LLM SDKs & APIs: Google Gen AI SDK (google-genai), Groq Python SDK (groq)
+
 • Models Evaluated: Gemini Flash/Lite series, Open-Weight GPT-OSS (20B & 120B), Gemma
+
 • Application & RAG Stack: Streamlit / Gradio (UI), Vector Embeddings, Tool/Function Calling
 
 **Author**
