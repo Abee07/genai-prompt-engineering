@@ -4,15 +4,20 @@ A structured collection of Google Colab notebooks, Python applications, and live
 ## Repository Curriculum & Deliverables
 **Module 1**
 	Generative AI Foundations	Tokenization (tiktoken), 1M+ context windows ("Needle in a Haystack"), Transformer self-attention, hallucination/bias stress-testing, & model benchmarking.	Colab Notebook
+	
 **Module 2**
 	Prompt Engineering & AI Productivity	Zero-Shot vs. Few-Shot, R-C-I-C framework, strict JSON schemas, automated prompt testing reports, & reusable AIProductivityToolkit class.	
  Colab Notebook • LinkedIn Post
+ 
 **Module 3**
 	LLM APIs & Application Development	API authentication & env variables, multi-turn chat history (system/user/assistant), token/cost optimization, structured error handling, & AI Chat App with basic UI.	Colab / Code • Live Website • LinkedIn Post
+	
 **Module 4**
 	RAG, Embeddings & Vector Databases	Hallucination mitigation via RAG, text embeddings, semantic similarity, document chunking, vector DB indexing, & end-to-end "Chat With Your Documents" Q&A pipeline.	Colab / Code • LinkedIn Post
+	
 **Module 5**
 	AI Agents, Tools & Automation	Chatbots vs. autonomous agents, function/tool calling with external APIs & databases, agent memory/state management, safety guardrails, & ReAct agent workflow.	Colab / Code • LinkedIn Post
+	
 **Module 6**
 	GenAI Capstone Project	End-to-end custom GenAI assistant integrating LLM APIs, Prompt Engineering, RAG, Tools, and Agents with architecture diagram, demo video, & live deployment.	Capstone Repo • Live Website • Demo Video
 
