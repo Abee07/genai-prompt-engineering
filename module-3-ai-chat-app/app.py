@@ -291,7 +291,7 @@ def render_sidebar(active_conversation: dict) -> str:
     active_id = active_conversation["id"]
 
     with st.sidebar:
-        st.markdown("##💬🤖 ChattyAI")
+        st.markdown("## 💬🤖 ChattyAI")
         if st.button("➕ New Chat", use_container_width=True, type="primary"):
             start_new_chat()
             st.rerun()
