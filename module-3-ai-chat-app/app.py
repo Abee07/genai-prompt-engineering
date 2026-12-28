@@ -478,7 +478,7 @@ def main() -> None:
             db.set_app_setting("theme", "dark" if new_dark_mode else "light")
             st.rerun()
 
-     st.markdown(
+    st.markdown(
         '<p class="app-subtitle">'
         "ChattyAI can answer questions, explain concepts, and help with writing, coding, "
         "translations, math, and planning—just let it know what you need and it will provide "
