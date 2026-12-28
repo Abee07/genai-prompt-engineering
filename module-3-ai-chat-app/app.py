@@ -467,7 +467,7 @@ def main() -> None:
     # ---- Main Header (Title + Top-Right Dark Mode Toggle) ----
     col_title, col_theme = st.columns([4.8, 1.4], vertical_alignment="center")
     with col_title:
-        st.title("💬 ChattyAI")
+        st.title("💬🤖 ChattyAI")
     with col_theme:
         new_dark_mode = st.toggle(
             "🌙 Dark",
@@ -477,6 +477,15 @@ def main() -> None:
         if new_dark_mode != dark_mode:
             db.set_app_setting("theme", "dark" if new_dark_mode else "light")
             st.rerun()
+
+     st.markdown(
+        '<p class="app-subtitle">'
+        "ChattyAI can answer questions, explain concepts, and help with writing, coding, "
+        "translations, math, and planning—just let it know what you need and it will provide "
+        "clear, concise help in a friendly tone."
+        "</p>",
+        unsafe_allow_html=True,
+    )
 
     if not has_api_key:
         st.warning(
