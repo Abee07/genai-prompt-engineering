@@ -39,28 +39,48 @@ def inject_custom_css(dark_mode: bool = False) -> None:
         .block-container {
             padding-top: 2rem;
             padding-bottom: 4.5rem;
-            max-width: 820px;
+            max-width: 920px;
         }
         /* Left-align conversation titles in sidebar buttons and truncate long names */
         section[data-testid="stSidebar"] .stButton button {
-            padding-left: 0.45rem;
-            padding-right: 0.45rem;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
         }
         section[data-testid="stSidebar"] .stButton button p {
             text-align: left;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            font-size: 1.05rem;
         }
-        /* Clickable starter suggestion cards below the title */
+        /* Larger, easier-to-read text across all sidebar elements */
+        section[data-testid="stSidebar"] h2 {
+            font-size: 1.7rem;
+        }
+        section[data-testid="stSidebar"] h3 {
+            font-size: 1.35rem;
+        }
+        section[data-testid="stSidebar"] [data-testid="stExpander"] summary p {
+            font-size: 1.08rem;
+            font-weight: 500;
+        }
+        section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+            font-size: 0.98rem;
+            line-height: 1.45;
+        }
+        section[data-testid="stSidebar"] .stTextArea textarea,
+        section[data-testid="stSidebar"] .stTextInput input {
+            font-size: 1.02rem;
+            line-height: 1.5;
+        }
+        /* Compact single-line starter suggestion pills below the subtitle */
         [data-testid="stMain"] .stButton button {
-            border-radius: 14px;
-            padding: 0.9rem 1rem;
-            min-height: 82px;
-            justify-content: flex-start;
-            text-align: left;
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 0.55rem 0.9rem;
+            justify-content: center;
+            text-align: center;
+            background-color: #FFFFFF;
+            border: 1px solid #D1D5DB;
             transition: border-color 0.15s ease, transform 0.1s ease;
         }
         [data-testid="stMain"] .stButton button:hover {
@@ -68,14 +88,32 @@ def inject_custom_css(dark_mode: bool = False) -> None:
             background-color: #EFF6FF;
         }
         [data-testid="stMain"] .stButton button p {
-            text-align: left;
-            line-height: 1.45;
-            white-space: normal;
+            text-align: center;
+            line-height: 1.4;
+            font-size: 0.94rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        /* Keep top-right dark mode toggle neatly aligned */
+        /* Keep top-right dark mode toggle neatly aligned and larger */
         [data-testid="stMain"] [data-testid="stToggle"] {
             display: flex;
             justify-content: flex-end;
+        }
+        [data-testid="stMain"] [data-testid="stToggle"] label {
+            transform: scale(1.12);
+            transform-origin: right center;
+        }
+        [data-testid="stMain"] [data-testid="stToggle"] label p {
+            font-size: 1.12rem;
+            font-weight: 500;
+        }
+        /* Readable intro description below the main title */
+        .app-subtitle {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #475569;
+            margin: -0.25rem 0 1.25rem 0;
         }
         /* Mobile-friendly spacing and touch target sizes */
         @media (max-width: 768px) {
@@ -88,6 +126,9 @@ def inject_custom_css(dark_mode: bool = False) -> None:
             section[data-testid="stSidebar"] .stButton button,
             [data-testid="stChatInputSubmitButton"] {
                 min-height: 44px;
+            }
+            [data-testid="stMain"] .stButton button p {
+                white-space: normal;
             }
         }
     """
@@ -115,7 +156,7 @@ def inject_custom_css(dark_mode: bool = False) -> None:
         h1, h2, h3, h4, h5, h6, p, span, label, li, div[data-testid="stMarkdownContainer"] {
             color: #F1F5F9;
         }
-        small, .stCaption, [data-testid="stCaptionContainer"] p {
+        small, .stCaption, [data-testid="stCaptionContainer"] p, .app-subtitle {
             color: #CBD5E1 !important;
         }
         hr {
@@ -291,7 +332,7 @@ def render_sidebar(active_conversation: dict) -> str:
     active_id = active_conversation["id"]
 
     with st.sidebar:
-        st.markdown("## 💬🤖 ChattyAI")
+        st.markdown("## 💬 ChattyAI")
         if st.button("New Chat", use_container_width=True, type="primary"):
             start_new_chat()
             st.rerun()
@@ -444,7 +485,7 @@ def render_starter_cards() -> str | None:
         cols = st.columns(2, gap="small")
         for col, card in zip(cols, STARTER_CARDS[row_start : row_start + 2]):
             with col:
-                label = f"**{card['title']}**\n\n{card['description']}"
+                label = f"**{card['title']}** {card['description']}"
                 if st.button(
                     label,
                     key=f"starter_card_{row_start}_{card['title']}",
