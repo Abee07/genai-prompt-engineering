@@ -321,6 +321,9 @@ def start_new_chat() -> None:
     st.session_state.active_conversation_id = new_id
     st.session_state.pop("renaming_conversation_id", None)
 
+def _reset_instructions(conv_id: int, key: str):
+    db.update_conversation_prompt(conv_id, DEFAULT_SYSTEM_PROMPT)
+    st.session_state[key] = DEFAULT_SYSTEM_PROMPT
 
 def render_sidebar(active_conversation: dict) -> str:
     """
@@ -360,11 +363,15 @@ def render_sidebar(active_conversation: dict) -> str:
                     db.update_conversation_prompt(active_id, instructions_text)
                     st.toast("Custom instructions saved!", icon="✅")
             with col_reset:
-                if st.button("Reset", key=f"reset_prompt_{active_id}", use_container_width=True):
-                    db.update_conversation_prompt(active_id, DEFAULT_SYSTEM_PROMPT)
-                    st.session_state[instructions_key] = DEFAULT_SYSTEM_PROMPT
+                if st.button(
+                    "Reset",
+                    key=f"reset_prompt_{active_id}",
+                    use_container_width=True,
+                    on_click=_reset_instructions,
+                    args=(active_id, instructions_key),
+                ):
                     st.toast("Reset to default instructions.", icon="↩️")
-                    st.rerun()
+
 
         st.divider()
 
