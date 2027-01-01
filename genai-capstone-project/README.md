@@ -2,10 +2,6 @@
 
 A modular, full-stack Generative AI application built with Python and Streamlit that combines multi-turn conversational memory, R-C-I-C prompt personas, Retrieval-Augmented Generation (RAG) over documents, autonomous tool-calling agents, and SQLite persistence.
 
-Live Demo: View Deployed Application
-
-Demo Video: Watch Walkthrough Video
-
 # ✨ Key Features
 
 • Autonomous ReAct Agent (agent.py & tools.py): Reasons step-by-step (Reason → Act → Observe → Respond) to invoke external Python tools, run exact calculations, and inspect execution traces in real time.
