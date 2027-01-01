@@ -20,10 +20,10 @@ Demo Video: Watch Walkthrough Video
 
 ## 🏗️ System Architecture
 
-![System Architecture](assets/archdia.svg)
+![System Architecture](archdia.svg)
 
 ## 📂 Project Structure
-![Project Structure](assets/projstru.svg)
+![Project Structure](projstru.svg)
 
 ## 🚀 Getting Started
 
