@@ -1,5 +1,4 @@
-# 💬🤖 ChattyAI — Agentic RAG & Multi-Turn AI Assistant
-
+# 🧑‍💻 AI Study & Coding Assistant
 A modular, full-stack Generative AI application built with Python and Streamlit that combines multi-turn conversational memory, R-C-I-C prompt personas, Retrieval-Augmented Generation (RAG) over documents, autonomous tool-calling agents, and SQLite persistence.
 
 # ✨ Key Features
